@@ -1,0 +1,18 @@
+{
+  "name": "pretext-experiment",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@chenglou/pretext": "^0.0.4",
+    "vite": "^6.4.1"
+  }
+}
