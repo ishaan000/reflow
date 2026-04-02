@@ -46,9 +46,12 @@ function switchScene(id: SceneId) {
 const liquidScene = (() => {
   const container = document.getElementById('liquid-container')!
   const cursorEl = document.getElementById('liquid-cursor')! as HTMLDivElement
-  const FONT = '22px "Playfair Display", serif'
-  const LINE_HEIGHT = 34
+  const attributionEl = document.getElementById('liquid-attribution')!
+  const FONT = '18px "JetBrains Mono", monospace'
+  const LINE_HEIGHT = 28
   const BLOB_RADIUS = 120
+  const ATTRIBUTION = '— George Orwell'
+  const GLITCH_CHARS = 'INGSOCBBWAR?!#%&*₩∞◉△▽⌐¬░▒▓'
 
   let mouseX = -500
   let mouseY = -500
@@ -56,6 +59,35 @@ const liquidScene = (() => {
   let blobY = -500
   let lines: HTMLDivElement[] = []
   let prepared: PreparedTextWithSegments | null = null
+
+  // Attribution glitch state
+  const charStates: { target: string; current: string; glitched: boolean; timer: number }[] =
+    ATTRIBUTION.split('').map(ch => ({ target: ch, current: ch, glitched: false, timer: 0 }))
+
+  function updateAttribution() {
+    const now = performance.now()
+    for (const s of charStates) {
+      if (!s.glitched && Math.random() < 0.002) {
+        s.glitched = true
+        s.timer = now + 600 + Math.random() * 800
+        s.current = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]!
+      }
+      if (s.glitched) {
+        if (now > s.timer) {
+          s.current = s.target
+          s.glitched = false
+        } else if (Math.random() < 0.08) {
+          s.current = GLITCH_CHARS[Math.floor(Math.random() * GLITCH_CHARS.length)]!
+        }
+      }
+    }
+    attributionEl.innerHTML = charStates
+      .map(s => {
+        const color = s.glitched ? 'rgba(236,72,153,0.9)' : 'rgba(255,255,255,0.5)'
+        return `<span style="color:${color}">${s.current === ' ' ? '&nbsp;' : s.current}</span>`
+      })
+      .join('')
+  }
 
   function init() {
     prepared = prepareWithSegments(PROSE, FONT)
@@ -73,6 +105,7 @@ const liquidScene = (() => {
 
   function render() {
     if (!prepared) return
+    updateAttribution()
     // smooth follow
     blobX += (mouseX - blobX) * 0.12
     blobY += (mouseY - blobY) * 0.12

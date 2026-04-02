@@ -85,10 +85,26 @@
     .liquid-line {
       position: absolute;
       white-space: pre;
-      font-family: 'Playfair Display', serif;
+      font-family: 'JetBrains Mono', monospace;
       color: var(--fg);
       pointer-events: none;
       will-change: transform;
+    }
+    #liquid-attribution {
+      position: absolute;
+      bottom: 56px;
+      right: 48px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 300;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.04em;
+      z-index: 5;
+      pointer-events: none;
+    }
+    #liquid-attribution span {
+      display: inline-block;
+      transition: opacity 0.1s;
     }
     #liquid-cursor {
       position: fixed;
@@ -173,6 +189,7 @@
   <section id="scene-liquid" class="scene active">
     <div id="liquid-container"></div>
     <div id="liquid-cursor"></div>
+    <div id="liquid-attribution"></div>
     <div class="scene-label">move your mouse &mdash; text reflows around the telescreen's gaze</div>
   </section>
 
